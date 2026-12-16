@@ -1,0 +1,4 @@
+interface:
+  display_name: "賽道 3D 試跑"
+  short_description: "用路線與街景校正建立離線 3D 試跑，接續既有路段或開新賽事"
+  default_prompt: "請用 $race-course-rehearsal 檢查這場賽事的路線與現有進度，接續製作可離線操作的 3D 試跑。"

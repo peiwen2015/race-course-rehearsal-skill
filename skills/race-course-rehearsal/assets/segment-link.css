@@ -1,0 +1,27 @@
+/* Keep the end card usable when the dashboard is hidden or the phone is horizontal. */
+#finish, #done6 {
+  box-sizing:border-box; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  z-index:6; width:min(25rem,calc(100vw - 1.6rem)); min-width:0;
+  max-height:calc(100vh - 1.5rem); max-height:calc(100dvh - 1.5rem);
+  overflow:auto; overscroll-behavior:contain; pointer-events:auto;
+  padding:1.4rem 1.3rem; text-align:center; border-radius:1.1rem;
+  background:linear-gradient(145deg,rgba(16,37,56,.98),rgba(7,21,36,.97));
+  border:1px solid #b9e1ff35; box-shadow:0 14px 60px #020b1880; color:#f8fbff;
+}
+#finish p,#done6 p {margin:.65rem 0 .9rem; line-height:1.55}
+.raceLink {margin-top:1rem; padding-top:.87rem; border-top:1px solid #aacde541}
+.raceLink span {display:block; line-height:1.5; font-size:.91rem; color:#c8dce9}
+.raceLink span:not([hidden]) {margin-bottom:.4rem}
+.raceLink small {display:block; margin-top:.32rem; color:#a6c5d9; font:.78rem/1.5 ui-monospace,monospace; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text}
+.raceLink[data-state="last"] span {font-size:1.08rem; font-weight:700; color:#85edcf}
+.raceLink button {color:#edfbff; font-size:.9rem; border-radius:.72rem; padding:.54rem .9rem}
+#finish .raceGo,#done6 .raceGo {width:100%; margin:0; background:#8df1d6; border-color:transparent; color:#092631; font-size:1rem; font-weight:750; min-height:2.9rem}
+#finish .raceGo:hover,#done6 .raceGo:hover {background:#b0ffe9}
+.raceLink [hidden] {display:none!important}
+@media(max-height:470px) {
+  #finish,#done6 {padding:.78rem .9rem}
+  #finish b,#done6 b {font-size:1.3rem}
+  #finish p,#done6 p {margin:.3rem 0}
+  .raceLink {margin-top:.45rem; padding-top:.45rem}
+  #finish button,#done6 button {min-height:2.25rem}
+}
