@@ -1,0 +1,14 @@
+#rr-guide[hidden],#rr-guide-card[hidden]{display:none!important}
+#rr-guide{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:24vh;width:min(440px,46vw);display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;color:#fff;font-family:inherit}
+#rr-guide-toggle{pointer-events:auto;min-height:32px;padding:5px 12px;border-radius:999px;background:#0b1d2ba6;border:1px solid #a8dcd968;color:#dbece9;font-size:14px;font-weight:700;line-height:1.15;box-shadow:0 2px 12px #0003}
+#rr-guide-toggle[aria-pressed="true"]{color:#9ce3d4;border-color:#80d8ca9c}
+#rr-guide-card{pointer-events:none;box-sizing:border-box;width:100%;padding:12px 15px;background:#0b1b2999;border:1px solid #97c5d34d;border-left:4px solid #83decb;border-radius:12px;box-shadow:0 4px 18px #0003;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);text-shadow:0 1px 3px #000c,0 0 6px #0008;text-align:left;line-height:1.38}
+#rr-guide-card[data-kind="turn"]{border-left-color:#ffad78}
+#rr-guide-card[data-kind="pace"]{border-left-color:#f4d796}
+#rr-guide-meta{font-size:12px;font-weight:700;color:#a1dacf;letter-spacing:.045em;display:block;margin:0 0 3px}
+#rr-guide-card[data-kind="turn"] #rr-guide-meta{color:#ffb78d}
+#rr-guide-card[data-kind="pace"] #rr-guide-meta{color:#f4d796}
+#rr-guide-title{font-size:17px;font-weight:780;display:block;color:#fff;margin:0 0 4px}
+#rr-guide-text{font-size:15px;color:#e4edf3;margin:0;overflow-wrap:anywhere;line-height:1.46}
+@media(max-width:680px) and (orientation:portrait){#rr-guide{width:min(calc(100vw - 24px),390px);gap:4px}#rr-guide-card{padding:9px 12px}#rr-guide-title{font-size:16px}#rr-guide-text{font-size:14px}#rr-guide-toggle{min-height:32px;font-size:13px}}
+@media(max-height:570px) and (orientation:landscape){#rr-guide{width:min(350px,43vw);gap:3px}#rr-guide-card{padding:7px 10px}#rr-guide-title{font-size:15px;margin-bottom:2px}#rr-guide-meta{font-size:11px;margin-bottom:2px}#rr-guide-text{font-size:13px;line-height:1.35}#rr-guide-toggle{min-height:28px;font-size:12px;padding:4px 10px}}

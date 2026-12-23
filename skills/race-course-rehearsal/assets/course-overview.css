@@ -1,0 +1,19 @@
+/* Keep the second map in the existing map column, above the controls. */
+#rr-map-stack{position:absolute;right:var(--pad);top:calc(var(--pad)*.77 + 3.84rem + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-end;gap:5px;z-index:2}
+#glass #rr-map-stack #mapBtn{position:relative;inset:auto;flex:none;display:block}
+#rr-overview-toggle{width:100%;height:30px;min-height:30px;padding:0 .38rem;border-radius:8px;background:#091624ed;color:#f1f6fb;border:1px solid #ddecff40;font-size:12px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px}
+#rr-overview-toggle[aria-expanded="true"]{border-color:#ff9667aa;color:#ffd3bd}
+#rr-overview{box-sizing:border-box;width:100%;border-radius:11px;border:1px solid #ddecff40;background:#091624ed;overflow:hidden;padding:5px 5px 4px;box-shadow:0 4px 17px #0002}
+#rr-overview[hidden]{display:none!important}
+#rr-overview canvas{display:block;width:100%;height:clamp(92px,13vw,162px)}
+#rr-overview-km{font:600 11px/1.3 system-ui,sans-serif;color:#f5f7fa;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:680px){#rr-map-stack{top:calc(4.15rem + env(safe-area-inset-top));gap:4px}#rr-overview-toggle{height:34px;min-height:34px;font-size:11px}#rr-overview canvas{height:90px}#rr-overview-km{font-size:9px}}
+@media(max-height:570px) and (orientation:landscape){#rr-map-stack{top:3.98rem;right:max(var(--pad),env(safe-area-inset-right));gap:3px}#glass #rr-map-stack.rr-overview-open #mapBtn{height:18vh;max-height:72px;min-height:0}#rr-overview-toggle{height:25px;min-height:25px;font-size:10px}#rr-overview canvas{height:clamp(44px,15vh,82px)}#rr-overview{padding:3px}#rr-overview-km{font-size:9px}}
+@media(max-height:360px) and (orientation:landscape){#glass #rr-map-stack.rr-overview-open #mapBtn{height:15vh}#rr-overview canvas{height:43px}}
+/* Explicit column width prevents the canvas intrinsic width from widening it. */
+#rr-map-stack{width:clamp(133px,12.7vw,228px)}
+#glass #rr-map-stack #mapBtn{width:100%;max-width:none}
+#rr-overview canvas{min-width:0;max-width:100%}
+@media(max-width:680px){#rr-map-stack{width:min(24vw,113px)}}
+@media(max-width:365px){#rr-map-stack{width:min(22vw,113px)}}
+@media(max-height:570px) and (orientation:landscape){#rr-map-stack{width:24vh}}

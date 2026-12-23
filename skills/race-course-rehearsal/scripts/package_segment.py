@@ -30,24 +30,28 @@ def km(dm):
     return f"{dm//10000}.{dm%10000:04d}".rstrip("0").rstrip(".")
 
 
-def parts(race, total_m):
+def parts(race, total_m, final_start_m=None):
     if not RACE_ID.fullmatch(race) or len(race) > 96:
         raise ValueError("賽事代碼須為英文小寫或數字的 賽事-四位年份-組別")
     total = decimetres(total_m)
     if total <= 0:
         raise ValueError("總里程須大於 0")
+    final = decimetres(final_start_m) if final_start_m is not None else None
+    if final is not None and (final>=total or final%(STEP_M*10)):
+        raise ValueError("指定末段起點須低於終點且為 2000 公尺整數倍")
     rows = []
     for a in range(0, total, STEP_M * 10):
-        b = min(a + STEP_M * 10, total)
+        b = total if a==final else min(a + STEP_M * 10, total)
         rows.append(dict(
             name=f"{race}-{metres(a, padded=True)}-{metres(b, padded=True)}.html",
             tag=f"rr1|{race}|{metres(a)}|{metres(b)}|{metres(total)}",
             range=f"{km(a)}–{km(b)} km", start_m=metres(a), end_m=metres(b)))
+        if b==total: break
     return rows
 
 
-def render(html, race, total_m, start_m):
-    rows = parts(race, total_m)
+def render(html, race, total_m, start_m, final_start_m=None):
+    rows = parts(race, total_m) if final_start_m is None else parts(race, total_m, final_start_m)
     start = decimetres(start_m)
     index, rem = divmod(start, STEP_M * 10)
     if rem or index >= len(rows):
@@ -102,10 +106,11 @@ if __name__ == "__main__":
     cli.add_argument("--race", required=True)
     cli.add_argument("--total-m", required=True)
     cli.add_argument("--start-m", required=True)
+    cli.add_argument("--final-start-m", help="選填：將指定 2000m 整數倍起點至終點合併為末段；同場所有檔使用一致設定")
     cli.add_argument("--input", type=Path, required=True)
     cli.add_argument("--out-dir", type=Path, required=True)
     cli.add_argument("--replace", action="store_true", help="覆蓋同名的已封裝賽段")
     args = cli.parse_args()
     print(write_segment(args.input.read_text(encoding="utf-8"), args.out_dir,
                         race=args.race, total_m=args.total_m, start_m=args.start_m,
-                        replace=args.replace))
+                        replace=args.replace, final_start_m=args.final_start_m))

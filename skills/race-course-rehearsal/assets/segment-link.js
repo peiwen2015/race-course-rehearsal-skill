@@ -117,7 +117,7 @@
     if (task.signal.aborted) status = "unknown";
     show(status);
     if (status === "ready" && navigate) {
-      try { location.assign(sibling.href); } catch (_) { show("unknown"); }
+      try { location.assign(globalThis.RacePrefsURL?.(sibling.href)||sibling.href); } catch (_) { show("unknown"); }
     }
   }
   async function select(file) {
@@ -158,7 +158,7 @@
       if (!host || go.hidden) return;
       if (!chosen) { check(true); return; }
       const url = URL.createObjectURL(new Blob([chosen],{type:"text/html"}));
-      try { location.assign(url); }
+      try { location.assign(globalThis.RacePrefsURL?.(url)||url); }
       catch (_) { URL.revokeObjectURL(url); show("invalid"); }
     });
     go.className = "raceGo";
